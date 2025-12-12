@@ -1,0 +1,32 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tech-job-tracker
+  labels:
+    app: tech-job-tracker
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: tech-job-tracker
+  template:
+    metadata:
+      labels:
+        app: tech-job-tracker
+    spec:
+      containers:
+        - name: api
+          image: tech-job-tracker:k8s
+          imagePullPolicy: IfNotPresent
+          env:
+            # Store the SQLite database in /data
+            - name: DATABASE_URL
+              value: "sqlite:////data/jobs.db"
+          ports:
+            - containerPort: 8001
+          volumeMounts:
+            - name: job-data
+              mountPath: /data
+      volumes:
+        - name: job-data
+          emptyDir: {}

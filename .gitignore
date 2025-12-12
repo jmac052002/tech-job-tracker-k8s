@@ -1,0 +1,11 @@
+# Virtual environments
+.venv/
+
+# Python cache
+__pycache__/
+
+# SQLite databases
+*.db
+
+# Logs and temporary files
+*.log
